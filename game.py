@@ -1,8 +1,8 @@
 import random
 
-MAX_ATTEMPTS = 7
 MIN_NUMBER = 1
 MAX_NUMBER = 100
+MAX_ATTEMPTS = 7
 
 
 def parse_answer(text):
@@ -10,7 +10,7 @@ def parse_answer(text):
     if not text or not text.isascii() or not text.isdigit():
         return None
     text = text.lstrip("0") or "0"
-    if len(text) > 3:
+    if len(text) > len(str(MAX_NUMBER)):
         return None
     number = int(text)
     if MIN_NUMBER <= number <= MAX_NUMBER:
@@ -20,8 +20,7 @@ def parse_answer(text):
 
 def play(secret):
     attempts_left = MAX_ATTEMPTS
-    used = 0
-    print("Я загадал целое число от 1 до 100. У вас 7 попыток.")
+    print(f"Я загадал целое число от {MIN_NUMBER} до {MAX_NUMBER}. У вас {MAX_ATTEMPTS} попыток.")
 
     while attempts_left > 0:
         print(f"Осталось попыток: {attempts_left}")
@@ -37,11 +36,11 @@ def play(secret):
 
         number = parse_answer(answer)
         if number is None:
-            print("Ошибка: введите целое число от 1 до 100 цифрами или «выход».")
+            print(f"Ошибка: введите целое число от {MIN_NUMBER} до {MAX_NUMBER} цифрами или «выход».")
             continue
 
         attempts_left -= 1
-        used += 1
+        used = MAX_ATTEMPTS - attempts_left
 
         if number == secret:
             print(f"Победа! Вы угадали число {secret}. Использовано попыток: {used}.")
